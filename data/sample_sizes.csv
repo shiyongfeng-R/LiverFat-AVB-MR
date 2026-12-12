@@ -1,0 +1,12 @@
+role,name,N
+exposure,PDFF,71488
+exposure,ApoB,399003
+exposure,TG,400639
+exposure,BMI,532396
+exposure,SBP,469767
+exposure,T2D,418949
+outcome,FinnGenR12_I9_AVBLOCK,383193
+outcome,FinnGenR13_I9_AVBLOCK,376447
+outcome,MVP_AVB_GCST90475953,439351
+outcome,MVP_PPM_GCST90475960,446012
+outcome,MVP_SSS_GCST90475980,445835
