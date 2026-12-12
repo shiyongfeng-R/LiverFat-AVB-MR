@@ -1,0 +1,274 @@
+PDFF_ALL56 
+                b         se  n
+[1,] -0.007891659 0.05640001 51
+[2,]  0.026091798 0.04866882 53
+        OR          L          U          P         I2          b         se 
+1.01165457 0.94117045 1.08741724 0.75316416 0.00000000 0.01158718 0.03684670 
+BMI_P5e-8 
+             b         se   n
+[1,] 0.2885654 0.05872329 328
+[2,] 0.4723558 0.04357842 338
+          OR            L            U            P           I2            b 
+1.469138e+00 1.227223e+00 1.758739e+00 2.784188e-05 8.416910e-01 3.846756e-01 
+          se 
+9.179846e-02 
+SBP_P5e-8 
+             b         se   n
+[1,] 0.3291259 0.07269485 278
+[2,] 0.2411638 0.05885896 285
+          OR            L            U            P           I2            b 
+1.317841e+00 1.204828e+00 1.441454e+00 1.605486e-09 0.000000e+00 2.759948e-01 
+          se 
+4.574452e-02 
+ApoB_P5e-8 
+              b         se   n
+[1,] 0.06426286 0.04583047 137
+[2,] 0.09102571 0.03644946 147
+         OR           L           U           P          I2           b 
+1.083998428 1.025052470 1.146334092 0.004693734 0.000000000 0.080656453 
+         se 
+0.028527387 
+PDFF_unadjusted 
+               b         se  n
+[1,] -0.09058833 0.09055342 10
+[2,] -0.04576356 0.04189435 10
+         OR           L           U           P          I2           b 
+ 0.94774819  0.87968730  1.02107491  0.15811305  0.00000000 -0.05366644 
+         se 
+ 0.03802230 
+
+Concordant_metabolic Discordant_retention 
+                  35                   21 
+TM6SF2 exclusion IDs:  P-het 0.009431914 
+TM6SF2 exclusion IDs: rs58542926 P-het 0.05458911 
+TM6SF2 exclusion IDs: rs58542926,rs188247550 P-het 0.1037402 
+
+Multivariable MR
+
+             Estimate Std. Error   t value     Pr(>|t|)
+exposure1 -0.16111729 0.08849047 -1.820730 0.0695267443
+exposure2  0.29787520 0.07976103  3.734596 0.0002203927
+exposure3  0.29913220 0.08323136  3.593984 0.0003737943
+exposure4  0.03067608 0.05276543  0.581367 0.5613783630
+
+Residual standard error: 1.105 on 340 degrees of freedom
+
+
+
+Conditional F-statistics for instrument strength
+
+            exposure1 exposure2 exposure3 exposure4
+F-statistic   8.07898  43.43581  32.73326   35.3508
+
+Conditional F-statistics for instrument strength
+
+            exposure1 exposure2 exposure3 exposure4
+F-statistic  7.984495  38.38758  34.14583  32.46355
+Q-Statistic for instrument validity:
+413.1327 on 339 DF , p-value: 0.003597245
+data/MVMR_harmonised_D_PDFF_BMI_SBP_ApoB.csv FinnGenR12_I9_AVBLOCK SNPs 344 PDFF cF old/new zero 8.07898 8.150056 PDFF cF old/new assumed cov 7.984495 8.05474 Q 413.1327 p(old) 0.003597245 p(corrected df) 0.004018 
+
+Multivariable MR
+
+             Estimate Std. Error   t value     Pr(>|t|)
+exposure1 -0.07432165 0.06517374 -1.140362 2.549198e-01
+exposure2  0.49540502 0.06143893  8.063373 1.208058e-14
+exposure3  0.29154638 0.06510526  4.478077 1.022553e-05
+exposure4  0.08120220 0.04500070  1.804465 7.202284e-02
+
+Residual standard error: 1.161 on 348 degrees of freedom
+
+
+
+Conditional F-statistics for instrument strength
+
+            exposure1 exposure2 exposure3 exposure4
+F-statistic  7.944207  42.95175  32.96153  34.91739
+
+Conditional F-statistics for instrument strength
+
+            exposure1 exposure2 exposure3 exposure4
+F-statistic  7.789186  37.91727  33.96572  31.88947
+Q-Statistic for instrument validity:
+464.7886 on 347 DF , p-value: 2.337796e-05
+data/MVMR_harmonised_D_PDFF_BMI_SBP_ApoB.csv MVP_AVB_GCST90475953 SNPs 352 PDFF cF old/new zero 7.944207 8.012495 PDFF cF old/new assumed cov 7.789186 7.856141 Q 464.7886 p(old) 2.337796e-05 p(corrected df) 2.728317e-05 
+$PDFF
+         OR           L           U           P          I2           b 
+ 0.90046348  0.81245191  0.99800921  0.04572335  0.00000000 -0.10484567 
+         se 
+ 0.05247693 
+
+$BMI
+          OR            L            U            P           I2            b 
+1.496589e+00 1.233726e+00 1.815459e+00 4.289425e-05 7.402082e-01 4.031887e-01 
+          se 
+9.854757e-02 
+
+$SBP
+          OR            L            U            P           I2            b 
+1.342356e+00 1.213997e+00 1.484286e+00 9.384525e-09 0.000000e+00 2.944260e-01 
+          se 
+5.128038e-02 
+
+$ApoB
+        OR          L          U          P         I2          b         se 
+1.06175887 0.99284400 1.13545723 0.08008117 0.00000000 0.05992684 0.03423970 
+
+
+Multivariable MR
+
+              Estimate Std. Error    t value     Pr(>|t|)
+exposure1 -0.115287100 0.08553655 -1.3478110 0.1785738337
+exposure2  0.263714251 0.09425314  2.7979361 0.0054219697
+exposure3  0.374610373 0.08997920  4.1632999 0.0000393635
+exposure4  0.063361818 0.05518635  1.1481429 0.2516783341
+exposure5  0.041715844 0.05853449  0.7126712 0.4765147829
+exposure6  0.009275785 0.03730492  0.2486477 0.8037762484
+
+Residual standard error: 1.116 on 357 degrees of freedom
+
+
+
+Conditional F-statistics for instrument strength
+
+            exposure1 exposure2 exposure3 exposure4 exposure5 exposure6
+F-statistic  7.389137  21.15911  24.63532   35.6303  39.57165  6.306959
+
+Conditional F-statistics for instrument strength
+
+            exposure1 exposure2 exposure3 exposure4 exposure5 exposure6
+F-statistic  8.192044  23.21663  27.24541  44.04172  59.40185  7.715811
+Q-Statistic for instrument validity:
+443.0482 on 356 DF , p-value: 0.001131437
+data/MVMR_harmonised_C_logOR_full.csv FinnGenR12_I9_AVBLOCK SNPs 363 PDFF cF old/new zero 7.389137 7.492338 PDFF cF old/new assumed cov 8.192044 8.306458 Q 443.0482 p(old) 0.001131437 p(corrected df) 0.001275409 
+
+Multivariable MR
+
+              Estimate Std. Error     t value     Pr(>|t|)
+exposure1 -0.114078746 0.05968378 -1.91138608 5.673790e-02
+exposure2  0.415899370 0.06927496  6.00360354 4.660955e-09
+exposure3  0.279276193 0.06704272  4.16564547 3.879141e-05
+exposure4  0.096319811 0.04495512  2.14257732 3.280800e-02
+exposure5 -0.001089172 0.04310588 -0.02526736 9.798555e-01
+exposure6  0.082169334 0.02764840  2.97193761 3.155473e-03
+
+Residual standard error: 1.117 on 365 degrees of freedom
+
+
+
+Conditional F-statistics for instrument strength
+
+            exposure1 exposure2 exposure3 exposure4 exposure5 exposure6
+F-statistic  7.259234  20.87172  24.75497  35.36082  38.49566  6.128926
+
+Conditional F-statistics for instrument strength
+
+            exposure1 exposure2 exposure3 exposure4 exposure5 exposure6
+F-statistic  8.042605  22.92285  27.20556  43.78052  57.88428    7.4952
+Q-Statistic for instrument validity:
+449.8829 on 364 DF , p-value: 0.001410454
+data/MVMR_harmonised_C_logOR_full.csv MVP_AVB_GCST90475953 SNPs 371 PDFF cF old/new zero 7.259234 7.358404 PDFF cF old/new assumed cov 8.042605 8.152476 Q 449.8829 p(old) 0.001410454 p(corrected df) 0.001584539 
+$PDFF
+         OR           L           U           P          I2           b 
+ 0.89183476  0.81025398  0.98162953  0.01934721  0.00000000 -0.11447441 
+         se 
+ 0.04894637 
+
+$BMI
+          OR            L            U            P           I2            b 
+1.423654e+00 1.229277e+00 1.648767e+00 2.405386e-06 4.092189e-01 3.532268e-01 
+          se 
+7.489982e-02 
+
+$SBP
+          OR            L            U            P           I2            b 
+1.367944e+00 1.231139e+00 1.519950e+00 5.614608e-09 0.000000e+00 3.133086e-01 
+          se 
+5.376058e-02 
+
+$ApoB
+        OR          L          U          P         I2          b         se 
+1.08673010 1.01497097 1.16356264 0.01701840 0.00000000 0.08317328 0.03485435 
+
+$TG
+        OR          L          U          P         I2          b         se 
+1.01405997 0.94736803 1.08544684 0.68749817 0.00000000 0.01396205 0.03470966 
+
+$T2D
+        OR          L          U          P         I2          b         se 
+1.05129725 0.97930706 1.12857955 0.16690722 0.59422155 0.05002488 0.03619195 
+
+
+Multivariable MR
+
+             Estimate Std. Error   t value     Pr(>|t|)
+exposure1 -0.09297317 0.06840451 -1.359167 1.749971e-01
+exposure2  0.36366484 0.08263520  4.400847 1.446514e-05
+exposure3  0.26498983 0.08415942  3.148665 1.785906e-03
+exposure4 -0.05774696 0.04498014 -1.283832 2.000775e-01
+
+Residual standard error: 1.121 on 339 degrees of freedom
+
+
+
+Conditional F-statistics for instrument strength
+
+            exposure1 exposure2 exposure3 exposure4
+F-statistic  3.960341  33.70128  34.16942  25.34507
+
+Conditional F-statistics for instrument strength
+
+            exposure1 exposure2 exposure3 exposure4
+F-statistic  4.127004   44.0513  33.08561  23.27589
+Q-Statistic for instrument validity:
+424.1348 on 338 DF , p-value: 0.0009933417
+data_v4/MVMR_harmonised_Dunadj_PDFFunadj_BMI_SBP_ApoB.csv FinnGenR12_I9_AVBLOCK SNPs 343 PDFF cF old/new zero 3.960341 3.995285 PDFF cF old/new assumed cov 4.127004 4.163419 Q 424.1348 p(old) 0.0009933417 p(corrected df) 0.001124565 
+
+Multivariable MR
+
+             Estimate Std. Error   t value     Pr(>|t|)
+exposure1 -0.07746348 0.05219581 -1.484094 1.386917e-01
+exposure2  0.53323107 0.06293100  8.473266 6.890912e-16
+exposure3  0.27437210 0.06486458  4.229922 2.994663e-05
+exposure4  0.05806056 0.03776945  1.537236 1.251469e-01
+
+Residual standard error: 1.159 on 347 degrees of freedom
+
+
+
+Conditional F-statistics for instrument strength
+
+            exposure1 exposure2 exposure3 exposure4
+F-statistic  3.892966  33.58231  34.16936  25.21349
+
+Conditional F-statistics for instrument strength
+
+            exposure1 exposure2 exposure3 exposure4
+F-statistic  4.043009  44.07429  32.37287  23.03464
+Q-Statistic for instrument validity:
+460.9397 on 346 DF , p-value: 3.350507e-05
+data_v4/MVMR_harmonised_Dunadj_PDFFunadj_BMI_SBP_ApoB.csv MVP_AVB_GCST90475953 SNPs 351 PDFF cF old/new zero 3.892966 3.926526 PDFF cF old/new assumed cov 4.043009 4.077863 Q 460.9397 p(old) 3.350507e-05 p(corrected df) 3.900228e-05 
+$PDFF
+         OR           L           U           P          I2           b 
+ 0.92019396  0.84831758  0.99816029  0.04503363  0.00000000 -0.08317081 
+         se 
+ 0.04149535 
+
+$BMI
+          OR            L            U            P           I2            b 
+1.579180e+00 1.338517e+00 1.863113e+00 6.090382e-08 6.247697e-01 4.569056e-01 
+          se 
+8.436021e-02 
+
+$SBP
+          OR            L            U            P           I2            b 
+1.311112e+00 1.185519e+00 1.450010e+00 1.346281e-07 0.000000e+00 2.708757e-01 
+          se 
+5.137586e-02 
+
+$ApoB
+         OR           L           U           P          I2           b 
+1.002736719 0.895257472 1.123119280 0.962317594 0.742774830 0.002732981 
+         se 
+0.057846422 
+

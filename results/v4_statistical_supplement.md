@@ -1,5 +1,7 @@
 # v4 statistical supplement (Heart Rhythm Research Letter: MASLD/PDFF and AVB)
 
+> **v1.0.3 notice:** all Q-minimisation (qhet_mvmr) numbers in sections 2-7 below come from the earlier MVMR 0.4 algorithm and are superseded by section 8 (corrected algorithm). Other analyses are unchanged.
+
 Generated 2026-12-12 (Apia time, UTC+13). All R ran on 史教授's Mac with /usr/local/bin/Rscript and no new packages. Number sources are in `mac_r_output_v4/`.
 
 ## 1. BMI collider bias and unadjusted PDFF
@@ -107,3 +109,44 @@ Generated 2026-12-12 (Apia time, UTC+13). All R ran on 史教授's Mac with /usr
 - **Harmonised variants:** of 56 candidate BMI-adjusted PDFF variants, 51 (FinnGen R12 AVB) and 53 (MVP AVB; the same 53 for pacemaker in situ and SSS) entered the models; 50 are shared and 54 are in at least one. Not harmonised: FinnGen rs115018611, rs140584594, rs28601761, rs505922, rs9266184; MVP rs11668882, rs28601761, rs505922 (six of the eight variant-outcome omissions were absent from the extracted outcome rows; rs28601761 was extracted for both outcomes but is not in the harmonised table; the exact exclusion rule for it was not re-audited). All 10 unadjusted-PDFF variants were harmonised in every outcome. MVMR Model D used 344 (FinnGen) and 352 (MVP) variants.
 - **Core estimates quoted in the letter (pooled, DerSimonian-Laird; results/v3/S12b):** MVMR-IVW PDFF OR 0.900 (0.812–0.998), P=0.0457; BMI 1.50 (1.23–1.82); SBP 1.34 (1.21–1.48); ApoB 1.06 (0.99–1.14). Q-minimisation PDFF 0.90 (0.77–1.05) (results/v5/V2). Pleiotropy-robust pooled ranges: PDFF 0.88–0.92, BMI 1.49–1.59, SBP 1.33–1.37 (earlier drafts quoted up to 1.60 for BMI; recomputation from the random-effects rows gives 1.59). Conditional F for PDFF 8.1 (phenotypic-covariance version 8.0); unadjusted instruments 4.0 (FinnGen; 3.9 in MVP).
 - **Figure 1 (v1.0.2):** the lipid-direction panel was removed; it is archived in results/v3 (S1–S5b). The new figure shows (A) univariable PDFF MR with BMI-adjusted and unadjusted instruments and (B) Model D MVMR-IVW beside Q-minimisation; plot data in results/v5/Figure1_v102_plot_data.csv. Secondary outcomes (cardiac pacemaker in situ, sinoatrial node dysfunction) are in results/main and results/v3.
+
+## 8. v1.0.3 addendum: corrected Q-minimisation (supersedes the Q-minimisation numbers in sections 2-6 and 7)
+
+**What changed.** The earlier Q-minimisation (qhet_mvmr via the MVMR 0.4 algorithm and its vectorised copy, scripts 05/08/09) used the optimised objective value instead of the parameter optimum in the weights and a heterogeneity target of L-2. It was recomputed following the MVMR 0.4.9 release notes (non-negative tau^2, target L-K, IVW start values; script 10, implemented independently, no package installed or upgraded). Three settings x two cohorts x 1,000 SNP bootstrap resamples = 6,000 fits, all converged (n_ok = 1,000 each). Seed 20261212; script 10 reproduces the audit run (results/v6_qhet_corrected/audit/) byte-for-byte.
+
+**Intervals.** Single cohorts: bootstrap percentile 95% CI. Pooled: DerSimonian-Laird random-effects Wald CI using the cohort bootstrap SEs (tau^2 = 0 for PDFF, SBP; BMI tau^2 = 0.016 adjusted, 0.010 unadjusted).
+
+**BMI-adjusted PDFF instruments, exposure-effect covariance 0**
+
+| Exposure | FinnGen R12 | MVP | Pooled |
+|---|---|---|---|
+| PDFF | 0.834 (0.590-1.032) | 0.915 (0.783-1.168) | 0.887 (0.769-1.023) |
+| BMI | 1.358 (1.156-1.579) | 1.665 (1.500-1.851) | 1.516 (1.242-1.850) |
+| SBP | 1.369 (1.124-1.669) | 1.342 (1.125-1.570) | 1.353 (1.191-1.536) |
+| ApoB | 1.034 (0.939-1.147) | 1.081 (0.972-1.174) | 1.058 (0.990-1.131) |
+
+**Unadjusted PDFF instruments, covariance 0**
+
+| Exposure | FinnGen R12 | MVP | Pooled |
+|---|---|---|---|
+| PDFF | 0.883 (0.601-1.153) | 0.893 (0.716-1.048) | 0.890 (0.769-1.031) |
+| BMI | 1.474 (1.271-1.758) | 1.752 (1.546-1.963) | 1.622 (1.371-1.918) |
+| SBP | 1.321 (1.102-1.611) | 1.317 (1.120-1.549) | 1.319 (1.164-1.494) |
+| ApoB | 0.943 (0.831-1.123) | 1.053 (0.977-1.158) | 1.019 (0.924-1.124) |
+
+**BMI-adjusted PDFF instruments, assumed phenotypic correlation matrix (results/v3/S7)**
+
+| Exposure | FinnGen R12 | MVP | Pooled |
+|---|---|---|---|
+| PDFF | 0.843 (0.602-1.072) | 0.927 (0.818-1.219) | 0.895 (0.772-1.039) |
+| BMI | 1.359 (1.155-1.590) | 1.670 (1.504-1.861) | 1.519 (1.241-1.858) |
+| SBP | 1.368 (1.122-1.669) | 1.344 (1.129-1.572) | 1.354 (1.192-1.538) |
+| ApoB | 1.035 (0.940-1.144) | 1.083 (0.976-1.177) | 1.060 (0.991-1.133) |
+
+**Reading.** In every setting the PDFF intervals include 1 in each cohort and pooled (BMI-adjusted: pooled 0.887, 0.769-1.023; unadjusted: 0.890, 0.769-1.031; assumed-correlation: 0.895, 0.772-1.039). Together with the MVMR-IVW estimate (0.900, 0.812-0.998; unadjusted 0.920, 0.848-0.998) this supports "no evidence of a positive causal association", with the independent effect of liver fat uncertain because the conditional instruments are weak. Corrected pooled BMI 1.516 (1.242-1.850) and SBP 1.353 (1.191-1.536) are positive. The previous pooled Q-minimisation PDFF 0.90 (0.77-1.05), BMI 1.42 and SBP 1.30 should no longer be cited.
+
+**Conditional F.** With the MVMR 0.4.9 denominator (L-K+1) the audit gives 8.15 (FinnGen) and 8.01 (MVP) for BMI-adjusted PDFF and 4.00 and 3.93 for unadjusted PDFF; tables S9/U5 use the earlier denominator (8.08, 7.94; 3.96, 3.89). The manuscript therefore says "about 8" and "about 4". Heterogeneity Q degrees of freedom should be L-K in the corrected convention; Q is only indicative when instruments are weak.
+
+**FinnGen case count.** I9_AVBLOCK 7,850 cases / 375,343 controls are the counts in the R12 GWAS manifest used for the MR; the Risteys web page lists 8,067 cases for the endpoint (a different analysis denominator), and the manuscript keeps the manifest counts.
+
+**Files.** results/v6_qhet_corrected/ (Qhet_corrected_results.csv, six draws files, run log, Figure1_v103_plot_data.csv, audit/). Figure 1 is written to figure/ by scripts/07_figure1.R.

@@ -1,6 +1,6 @@
 #!/usr/bin/env Rscript
-# Figure 1 (v1.0.2): (A) univariable MR of liver fat (PDFF) with two instrument sets; (B) core multivariable MR (Model D) showing MVMR-IVW next to
-# 1,000-resample Q-minimisation (qhet_mvmr). Primary outcomes only: AVB in FinnGen R12, MVP and their random-effects (DerSimonian-Laird) meta-analysis.
+# Figure 1 (v1.0.3): (A) univariable MR of liver fat (PDFF) with two instrument sets; (B) core multivariable MR (Model D) showing MVMR-IVW next to
+# corrected Q-minimisation (script 10; MVMR 0.4.9 algorithm, 1,000 SNP bootstrap resamples). Primary outcomes only: AVB in FinnGen R12, MVP and their random-effects (DerSimonian-Laird) meta-analysis.
 # Inputs are the shipped result tables; run from anywhere (paths are relative to the repository root). No package installation.
 suppressPackageStartupMessages({library(ggplot2); library(patchwork); library(meta)})
 args_full <- commandArgs(trailingOnly = FALSE)
@@ -26,7 +26,7 @@ mm <- dl_meta(un[, c("b", "se")]); rows[[length(rows) + 1]] <- mkrow("A", LA2, "
 cf <- read.csv("results/v3/S9_conditional_F_all_exposures.csv")
 cf1 <- cf[cf$model == "D_PDFF_BMI_SBP_ApoB" & cf$outcome == "FinnGenR12_I9_AVBLOCK" & cf$exposure == "PDFF" & cf$covariance == "zero", "conditional_F"]
 cu <- read.csv("results/v4/U5_unadj_modelD_conditionalF.csv"); cu1 <- cu[cu$outcome == "FinnGenR12_I9_AVBLOCK" & cu$exposure == "PDFF", "conditional_F"]
-LB <- c(PDFF = sprintf("PDFF, BMI-adjusted IVs (cF %.1f)", cf1), PDFFu = sprintf("PDFF, unadjusted IVs (cF %.1f)", cu1), BMI = "BMI", SBP = "Systolic BP", ApoB = "ApoB")
+LB <- c(PDFF = sprintf("PDFF, BMI-adjusted IVs (cF ~%.0f)", cf1), PDFFu = sprintf("PDFF, unadjusted IVs (cF ~%.0f)", cu1), BMI = "BMI", SBP = "Systolic BP", ApoB = "ApoB")
 s8 <- read.csv("results/v3/S8_mvmr_methods.csv"); s8 <- s8[s8$model == "D_PDFF_BMI_SBP_ApoB" & s8$method == "MVMR-IVW (MVMR pkg)" & s8$outcome %in% OUTS[1:2], ]
 for (e in c("PDFF", "BMI", "SBP", "ApoB")) { s <- s8[s8$exposure == e, ]
   for (i in seq_len(nrow(s))) rows[[length(rows) + 1]] <- mkrow("B", LB[[e]], "MVMR-IVW", s$outcome[i], s$b[i], s$se[i])
@@ -34,20 +34,24 @@ for (e in c("PDFF", "BMI", "SBP", "ApoB")) { s <- s8[s8$exposure == e, ]
 u4 <- read.csv("results/v4/U4_unadj_modelD_mvmr.csv"); u4 <- u4[u4$method == "MVMR-IVW" & u4$exposure == "PDFF" & u4$outcome %in% OUTS[1:2], ]
 for (i in seq_len(nrow(u4))) rows[[length(rows) + 1]] <- mkrow("B", LB[["PDFFu"]], "MVMR-IVW", u4$outcome[i], u4$b[i], u4$se[i])
 mm <- dl_meta(u4[, c("b", "se")]); rows[[length(rows) + 1]] <- mkrow("B", LB[["PDFFu"]], "MVMR-IVW", "META_AVB", mm["b"], mm["se"])
-v2 <- read.csv("results/v5/V2_qhet_mvmr_modelD_bootstrap1000.csv"); v2$outcome[v2$outcome == "META_AVB_DL"] <- "META_AVB"
-for (i in seq_len(nrow(v2))) rows[[length(rows) + 1]] <- data.frame(panel = "B", label = LB[[v2$exposure[i]]], method = "Q-minimization (1,000 resamples)", outcome = v2$outcome[i], OR = v2$OR[i], lo = v2$OR_lo[i], hi = v2$OR_hi[i])
+qc <- read.csv("results/v6_qhet_corrected/Qhet_corrected_results.csv")
+QL <- "Q-minimization (corrected, 1,000 resamples)"
+qmap <- list(PDFF_adj_zero = c(PDFF = "PDFF", BMI = "BMI", SBP = "SBP", ApoB = "ApoB"), PDFF_unadj_zero = c(PDFF = "PDFFu"))
+for (an in names(qmap)) for (e in names(qmap[[an]])) for (o in c(OUTS[1:2], "META_DL_WALD")) {
+  r <- qc[qc$analysis == an & qc$exposure == e & qc$outcome == o, ]; stopifnot(nrow(r) == 1)
+  rows[[length(rows) + 1]] <- data.frame(panel = "B", label = LB[[qmap[[an]][[e]]]], method = QL, outcome = if (o == "META_DL_WALD") "META_AVB" else o, OR = r$OR, lo = r$L, hi = r$U) }
 all <- do.call(rbind, rows); all$outcome <- factor(OLAB[match(all$outcome, OUTS)], levels = OLAB)
-all$method <- factor(all$method, levels = c("IVW", "MVMR-IVW", "Q-minimization (1,000 resamples)"))
-write.csv(all, "results/v5/Figure1_v102_plot_data.csv", row.names = FALSE)
-cols <- c("IVW" = "grey20", "MVMR-IVW" = "grey20", "Q-minimization (1,000 resamples)" = "#D95F02")
-shp <- c("IVW" = 16, "MVMR-IVW" = 16, "Q-minimization (1,000 resamples)" = 17)
+all$method <- factor(all$method, levels = c("IVW", "MVMR-IVW", "Q-minimization (corrected, 1,000 resamples)"))
+write.csv(all, "results/v6_qhet_corrected/Figure1_v103_plot_data.csv", row.names = FALSE)
+cols <- c("IVW" = "grey20", "MVMR-IVW" = "grey20", "Q-minimization (corrected, 1,000 resamples)" = "#D95F02")
+shp <- c("IVW" = 16, "MVMR-IVW" = 16, "Q-minimization (corrected, 1,000 resamples)" = 17)
 mk <- function(p, ord, title, strip, showx) {
   d <- all[all$panel == p, ]; d$label <- factor(d$label, levels = rev(ord))
   g <- ggplot(d, aes(OR, label, colour = method, shape = method)) + geom_vline(xintercept = 1, linetype = "dashed", colour = "grey45", linewidth = 0.3) +
     geom_errorbar(aes(xmin = lo, xmax = hi), width = 0, linewidth = 0.55, orientation = "y", position = position_dodge(width = 0.6)) +
     geom_point(size = 2, position = position_dodge(width = 0.6)) +
-    scale_colour_manual(values = cols, breaks = names(cols)[2:3], labels = c("MVMR-IVW", "Q-minimization, bootstrap CI (1,000 resamples)")) +
-    scale_shape_manual(values = shp, breaks = names(cols)[2:3], labels = c("MVMR-IVW", "Q-minimization, bootstrap CI (1,000 resamples)")) +
+    scale_colour_manual(values = cols, breaks = names(cols)[2:3], labels = c("MVMR-IVW", "Q-minimization (corrected)")) +
+    scale_shape_manual(values = shp, breaks = names(cols)[2:3], labels = c("MVMR-IVW", "Q-minimization (corrected)")) +
     scale_x_log10(breaks = c(0.5, 1, 2), labels = c("0.5", "1.0", "2.0")) + coord_cartesian(xlim = c(0.4, 2.1)) +
     facet_grid(. ~ outcome) + labs(x = if (showx) "Odds ratio (95% CI), log scale" else NULL, y = NULL, subtitle = title) +
     theme_bw(base_size = 8, base_family = "Helvetica") +
@@ -61,9 +65,9 @@ mk <- function(p, ord, title, strip, showx) {
 pa <- mk("A", c(LA1, LA2), "A  Univariable MR of liver fat (PDFF) with two instrument sets", TRUE, FALSE) + guides(colour = "none", shape = "none")
 pb <- mk("B", unname(LB[c("PDFF", "PDFFu", "BMI", "SBP", "ApoB")]), "B  Core multivariable MR (Model D: PDFF + BMI + SBP + ApoB), direct effects", FALSE, TRUE)
 fig <- (pa / pb) + plot_layout(heights = c(1, 2.9)) +
-  plot_annotation(caption = "A: IVW with multiplicative random effects. B: MVMR-IVW and Q-minimization (qhet_mvmr; percentile bootstrap CI, 1,000 SNP resamples). cF: conditional F-statistic for PDFF (FinnGen R12).\nPooled: DerSimonian-Laird random-effects meta-analysis of FinnGen R12 and MVP. Unadjusted PDFF instruments were not run through Q-minimization.",
+  plot_annotation(caption = "A: IVW with multiplicative random effects. B: MVMR-IVW and Q-minimization (corrected algorithm; 1,000 SNP bootstrap resamples per cohort). cF: conditional F-statistic for PDFF (FinnGen R12).\nPooled: DerSimonian-Laird random-effects meta-analysis. Q-minimization CIs: bootstrap percentile CIs (single cohorts); DerSimonian-Laird Wald CIs using cohort bootstrap SEs (pooled).",
                   theme = theme(plot.caption = element_text(size = 7, hjust = 0, lineheight = 1.1), plot.margin = margin(5, 12, 5, 5)))
-dir.create("results/v5", showWarnings = FALSE, recursive = TRUE)
-ggsave("results/v5/Figure1.png", fig, width = 10, height = 6.4, dpi = 600, bg = "white")
-ggsave("results/v5/Figure1.pdf", fig, width = 10, height = 6.4, device = "pdf")
+dir.create("figure", showWarnings = FALSE)
+ggsave("figure/Figure1.png", fig, width = 10, height = 6.4, dpi = 600, bg = "white")
+ggsave("figure/Figure1.pdf", fig, width = 10, height = 6.4, device = "pdf")
 cat("Figure 1 written\n")
