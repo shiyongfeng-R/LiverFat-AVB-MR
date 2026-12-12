@@ -2,18 +2,19 @@
 
 Code, harmonised summary-level data and result tables for the Research Letter:
 
-**Liver Fat or Cardiometabolic Burden? Mendelian Randomization Evidence on Atrioventricular Block**
+**Genetically Predicted Liver Fat and Atrioventricular Block: A Mendelian Randomization Analysis**
 Qiang Luo, Yihang Song, Meijia Liu, Xin Zheng, Yongfeng Shi (corresponding author; ORCID 0000-0002-0963-4443). Submitted to *Heart Rhythm*.
 
-**Version v1.0.1** (refinement after pre-submission review): 1,000-resample qhet_mvmr bootstrap, outcome renamed 'cardiac pacemaker in situ', BMI/SBP sources clarified, licence scope stated. v1.0.0 results are unchanged except the qhet bootstrap intervals.
+**Version v1.0.2** (final pre-submission version): new title and framing; Figure 1 redrawn (liver fat univariable MR with two instrument sets; core Model D with MVMR-IVW next to 1,000-resample Q-minimization); the lipid-direction stratification of PDFF variants is archived in results/v3 (S1–S5b) and is not part of the manuscript; exact harmonised SNP counts (51 FinnGen R12, 53 MVP) stated; manuscript Ref 5 is now Chi et al. 2024 (the Pan-UK Biobank paper is cited here, not in the 5-reference letter).
 
 ## Summary
 Two-sample Mendelian randomization (MR) and multivariable MR (MVMR) tested whether genetically predicted liver fat (MRI proton density fat fraction, PDFF) is related to atrioventricular block (AVB), or whether adiposity and blood pressure explain the observational MASLD–bradyarrhythmia association.
 - **Exposure:** PDFF, 56 independent variants (P<5×10⁻⁸, r²<0.001), BMI-adjusted UK Biobank GWAS (GCST90994130). A sensitivity analysis used an independent PDFF GWAS without BMI adjustment (GCST90016673; 10 variants) to address collider bias.
 - **Outcomes:** AVB in FinnGen R12 (I9_AVBLOCK) and MVP (phecode 426.2), random-effects meta-analysed; MVP cardiac pacemaker in situ (426.91) and sinoatrial node dysfunction (427.8) are secondary.
 - **Covariates (MVMR):** BMI, systolic blood pressure, ApoB, triglycerides, type 2 diabetes.
-- **Methods:** IVW (multiplicative random effects), weighted median, MR-Egger, MR-PRESSO, Cochran Q, leave-one-out, Wald test for an exploratory lipid-direction stratification of PDFF variants, MVMR-IVW, MVMR-Median, MVMR-Lasso, MVMR-Egger, Q-minimisation (`qhet_mvmr`) with a percentile-bootstrap CI, and conditional F-statistics.
-- **Main finding:** genetically predicted PDFF was not associated with AVB (meta-analysed OR 1.01, 95% CI 0.94–1.09); BMI and systolic blood pressure stayed associated with AVB in MVMR. Full numbers: `results/` and the manuscript.
+- **Methods:** IVW (multiplicative random effects) with weighted median, MR-Egger, MR-PRESSO and Cochran Q; multivariable MR (Model D: PDFF, BMI, SBP, ApoB) with MVMR-IVW, MVMR-Median, MVMR-Lasso, MVMR-Egger, Q-minimisation (qhet_mvmr; percentile bootstrap CI, 1,000 resamples) and conditional F-statistics; leave-one-out and an exploratory lipid-direction stratification of PDFF variants are archived in results/v3 and not reported in the manuscript.
+- **Main finding:** genetically predicted PDFF was not associated with AVB in univariable MR (pooled OR 1.01, 95% CI 0.94–1.09). In Model D, pooled MVMR-IVW for PDFF was nominally inverse (OR 0.900, 95% CI 0.812–0.998, P=.046) with weak conditional instruments (conditional F 8.1; unadjusted instruments 4.0); Q-minimisation (1,000 resamples) gave 0.90 (0.77–1.05), so an independent effect of liver fat remains uncertain. BMI and SBP stayed positively associated with AVB. Full numbers: \`results/\` and the manuscript.
+- **Harmonised variants:** of 56 candidate BMI-adjusted PDFF variants, 51 (FinnGen R12 AVB) and 53 (MVP AVB) were harmonised; all 10 unadjusted-PDFF variants were harmonised in both. Variants not harmonised: FinnGen rs115018611, rs140584594, rs28601761, rs505922, rs9266184; MVP rs11668882, rs28601761, rs505922.
 
 ## Public data sources
 No individual-level data are used or included. All inputs are public GWAS summary statistics.
@@ -50,13 +51,13 @@ CHECKSUMS.sha256   SHA-256 of every file in scripts/, data/ and results/
 |---|---|---|
 | 01_main_univariable_mr_mrpresso.R | Univariable MR (IVW-MRE, weighted median, Egger, Q), MR-PRESSO (PDFF), FinnGen+MVP meta, core MVMR-IVW with conditional F | results/main/ |
 | 02_univariable_pleiotropy_meta.R | Univariable pleiotropy table, FE vs DL meta | results/v3/S6, S12a |
-| 03_lipid_groups_exclusions_loo.R | Exploratory lipid-direction stratification, locus exclusions, alternative groupings, Wald P_het, leave-one-out | results/v3/S1–S5b |
+| 03_lipid_groups_exclusions_loo.R | Archived exploratory analysis (not in the manuscript): lipid-direction stratification, locus exclusions, alternative groupings, Wald P_het, leave-one-out | results/v3/S1–S5b |
 | 04_mvmr_modelsABCD_robust_methods.R | MVMR Models A–D: IVW, Median, Lasso, Egger, heterogeneity Q, `qhet_mvmr` point estimates, conditional F (gencov=0 vs phenotypic covariance) | results/v3/S7–S12b |
 | 05_qhet_mvmr_bootstrap_modelD.R | (v1.0.0, superseded) 100-resample percentile bootstrap with the package function; kept for comparison | results/v4/V1 |
 | 08_qhet_mvmr_bootstrap_1000.R | **v1.0.1:** qhet_mvmr percentile bootstrap, 1,000 resamples, Model D (FinnGen R12 and MVP AVB); vectorised re-implementation of the same algorithm, checked against MVMR::qhet_mvmr before each run | results/v5/ (draws, point estimates, logs) |
 | 09_qhet_mvmr_summarise_1000.R | percentile CIs, convergence rate, DerSimonian-Laird pooled OR (95% CI, I²) and comparison with the 100-resample result | results/v5/V2, V3 |
 | 06_unadjusted_pdff_sensitivity.R | Unadjusted-PDFF sensitivity analysis (univariable, MR-PRESSO, grouping, Model D MVMR) | results/v4/U1–U5 |
-| 07_figure1.R | Figure 1 | results/v4/Figure1_v4.* (copied to figure/) |
+| 07_figure1.R | Figure 1 (v1.0.2): panel A univariable PDFF MR with two instrument sets; panel B Model D MVMR-IVW vs Q-minimisation (1,000 resamples) | results/v5/Figure1.pdf/png (copied to figure/) |
 
 Deviation to note: `MVMR::qhet_mvmr(CI = TRUE)` uses BCa intervals, which need one refit per SNP (about 40 s per fit with the package code) and were not feasible. We report SNP-resampling percentile bootstrap intervals (seed 20261212). v1.0.0 used 100 resamples; v1.0.1 uses 1,000 resamples (all converged) with script 08, a vectorised re-implementation of the package algorithm whose point estimates were identical to the package output (maximum absolute difference 0) on the full sample and on 5 bootstrap resamples per outcome. With 1,000 resamples the FinnGen PDFF interval is 0.46–1.21 (0.42–0.97 with 100); see results/v5/V3_qhet_100_vs_1000_comparison.csv.
 
