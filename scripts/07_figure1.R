@@ -9,7 +9,7 @@ mv <- read.csv("results/main/R_MVMR_IVW.csv")
 cf <- read.csv("results/main/R_MVMR_conditional_F.csv")
 mre <- "Inverse variance weighted (multiplicative random effects)"
 OUTS <- c("FinnGenR12_I9_AVBLOCK", "MVP_AVB_GCST90475953", "META_AVB", "MVP_PPM_GCST90475960", "MVP_SSS_GCST90475980")
-OLAB <- c("Primary: FinnGen R12 AVB", "Primary: MVP AVB", "Primary: meta-analysed AVB", "Secondary: MVP pacemaker", "Secondary: MVP SSS")
+OLAB <- c("Primary: FinnGen R12 AVB", "Primary: MVP AVB", "Primary: meta-analysed AVB", "Secondary: MVP pacemaker in situ", "Secondary: MVP SSS")
 z <- 1.959964
 add_meta <- function(d, keys) {
   kk <- apply(d[, keys, drop = FALSE], 1, paste, collapse = "|")

@@ -1,0 +1,3 @@
+22:40:43 FinnGenR12_I9_AVBLOCK: package point fit 40.2 s; fast fit 0.11 s; max |difference| across full sample and 5 resamples = 0 
+22:41:08 FinnGenR12_I9_AVBLOCK: 1000 resamples in 0.4 min; finite 1000; optim converged (code 0) 1000 
+22:41:08 FinnGenR12_I9_AVBLOCK: QHET1000 DONE 

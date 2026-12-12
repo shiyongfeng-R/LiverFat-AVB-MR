@@ -18,7 +18,7 @@ Generated 2026-12-12 (Apia time, UTC+13). All R ran on 史教授's Mac with /usr
   |---|---|---|---|---|
   | FinnGen AVB | 0.91 (0.76–1.09); P=0.32 | 0.85 (0.74–0.98) | 0.89; intercept P=0.80 | Q P=0.006; MR-PRESSO global P=0.018, 1 outlier, corrected OR 0.84 |
   | MVP AVB | 0.96 (0.88–1.04); P=0.27 | — | — | — |
-  | MVP PPM | 0.87 (0.79–0.96); P=0.007 | — | — | — |
+  | MVP cardiac pacemaker in situ (PPM) | 0.87 (0.79–0.96); P=0.007 | — | — | — |
   | MVP SSS | 0.83 (0.70–0.99); P=0.042 | — | — | — |
   | **AVB meta** | **0.95 (0.88–1.02); P=0.16**; I²=0, Q P=0.65 | — | — | — |
 
@@ -26,7 +26,7 @@ Generated 2026-12-12 (Apia time, UTC+13). All R ran on 史教授's Mac with /usr
 - **Lipid-direction grouping (U3/U3b), 5 vs 5 IVs**
   - Retention variants: PNPLA3, TM6SF2, APOE, rs10787429, rs2642438.
   - AVB meta: concordant 0.97 (0.79–1.19); retention 0.95 (0.86–1.04); P_het=0.82.
-  - P_het for the other outcomes: PPM 0.084; SSS 0.213.
+  - P_het for the other outcomes: cardiac pacemaker in situ (PPM) 0.084; SSS 0.213.
   - The main-analysis P_het=0.009 was therefore **not replicated**, although power with 10 IVs is low.
 - **Model D MVMR (U4/U5; FinnGen 343 SNPs, MVP 351)**
   - AVB meta IVW: PDFF 0.92 (0.85–1.00), P=0.045; BMI 1.58 (1.34–1.86); SBP 1.31 (1.19–1.45); ApoB 1.00 (0.90–1.12).
@@ -53,16 +53,28 @@ Generated 2026-12-12 (Apia time, UTC+13). All R ran on 史教授's Mac with /usr
 - Point estimates
   - FinnGen: PDFF 0.77, BMI 1.19, SBP 1.36, ApoB 1.04.
   - MVP AVB: PDFF 0.91, BMI 1.62, SBP 1.25, ApoB 1.03.
-- **Bootstrap 95% CI (V1_qhet_mvmr_modelD_bootstrapCI.csv)**
+- **Bootstrap 95% CI, 1,000 resamples (results/v5/V2_qhet_mvmr_modelD_bootstrap1000.csv; v1.0.1 replaces the earlier 100-resample table V1)**
 
-  | Exposure | FinnGen | MVP AVB | DL meta (bootstrap SE) |
-  |---|---|---|---|
-  | PDFF | 0.77 (0.42–0.97) | 0.91 (0.84–1.14) | 0.90 (0.77–1.04) |
-  | BMI | 1.19 (0.91–1.57) | 1.62 (1.44–1.85) | 1.42 (1.05–1.92) |
-  | SBP | 1.36 (1.10–1.66) | 1.25 (0.95–1.45) | 1.29 (1.10–1.52) |
-  | ApoB | 1.04 (0.85–1.28) | 1.03 (0.87–1.14) | 1.03 (0.92–1.16) |
+  | Exposure | Outcome | 100 resamples OR (95% CI) | 1,000 resamples OR (95% CI) | Pooled I² |
+  |---|---|---|---|---|
+  | PDFF | FinnGen R12 | 0.77 (0.42–0.97) | 0.77 (0.46–1.21) | — |
+  | PDFF | MVP AVB | 0.91 (0.84–1.14) | 0.91 (0.81–1.13) | — |
+  | PDFF | Pooled (DL) | 0.90 (0.77–1.04) | 0.90 (0.77–1.05) | 0% |
+  | BMI | FinnGen R12 | 1.19 (0.91–1.57) | 1.19 (0.95–1.55) | — |
+  | BMI | MVP AVB | 1.62 (1.44–1.85) | 1.62 (1.42–1.85) | — |
+  | BMI | Pooled (DL) | 1.42 (1.05–1.92) | 1.42 (1.05–1.91) | 79% |
+  | SBP | FinnGen R12 | 1.36 (1.10–1.66) | 1.36 (1.11–1.71) | — |
+  | SBP | MVP AVB | 1.25 (0.95–1.45) | 1.25 (0.99–1.52) | — |
+  | SBP | Pooled (DL) | 1.29 (1.10–1.52) | 1.30 (1.12–1.52) | 0% |
+  | ApoB | FinnGen R12 | 1.04 (0.85–1.28) | 1.04 (0.88–1.28) | — |
+  | ApoB | MVP AVB | 1.03 (0.87–1.14) | 1.03 (0.85–1.14) | — |
+  | ApoB | Pooled (DL) | 1.03 (0.92–1.16) | 1.03 (0.92–1.16) | 0% |
 
-  The weak-instrument-robust method gives a PDFF CI that crosses 1 in the meta, so it does not support a direct PDFF effect. This deviates from the package default: CI=TRUE in qhet_mvmr uses BCa, whose jackknife step needs about one refit per SNP (about 340 fits × 40 s), which is not feasible. We used a nonparametric SNP-resampling **percentile bootstrap** (boot::boot, 100 resamples, 10-core multicore, seed fixed), which must be stated in the methods.
+  - Point estimates are unchanged (they do not depend on the bootstrap). Only the percentile limits moved: with 1,000 resamples the FinnGen PDFF interval is 0.46–1.21 (it was 0.42–0.97 with 100 resamples, which crossed the null only by chance of the small number of draws). All 1,000 resamples were finite and converged (optim code 0) for both outcomes (convergence rate 100%).
+  - Pooled PDFF is 0.90 (0.77–1.05; I²=0%), so the weak-instrument-robust method gives no support for a direct PDFF effect. The pooled BMI estimate is heterogeneous across cohorts (I²=79%).
+  - **Deviation from the package default:** MVMR::qhet_mvmr(CI = TRUE) returns BCa intervals, whose jackknife needs one refit per SNP (about 340 fits at about 40 s each with the package code). We report SNP-resampling **percentile bootstrap** intervals (seed 20261212; resample indices drawn in the master process, so results do not depend on the number of cores). The pooled estimate is a DerSimonian-Laird meta-analysis of the two cohort point estimates using their bootstrap SEs.
+  - **Implementation:** the package code recomputes a 344-SNP loop inside every objective call, so one fit takes about 40 s. scripts/08 uses a vectorised re-implementation of the same algorithm (same optimize() over tau, same Nelder-Mead starts and weights, only the loops replaced by matrix operations; 0.1 s per fit). Before each run the script compares the two on the full sample and on 5 bootstrap resamples; the maximum absolute difference was 0 (identical to floating-point precision) for both outcomes. This is a re-implementation, not the package function itself, and is stated as such in the repository.
+  - qhet was not run for the unadjusted-PDFF Model D.
 - **Why results were identical under different pcor:** pcor is the correlation between the estimation errors of the SNP–exposure associations. In the Q weights it enters only through βᵀΣβ (SNP-exposure SEs ≈ 0.002–0.01, squared ≈ 1e-5). This is several orders of magnitude smaller than the variance of the SNP–outcome association, sy² (FinnGen ≈ 1e-4–1e-3). Changing pcor therefore barely affects the weights or the estimates (identical to 3+ decimal places), so the identity matrix was used.
 - **Conditional F, gencov=0 vs phenocov_mvmr (Model D, FinnGen):** PDFF 8.1/8.0, BMI 43.4/38.4, SBP 32.7/34.1, ApoB 35.4/32.5. The conclusion does not change, and PDFF stays below 10.
 
@@ -82,3 +94,9 @@ Generated 2026-12-12 (Apia time, UTC+13). All R ran on 史教授's Mac with /usr
   - Contains no bundle branch block, but I45.5 / 426.6 (other specified heart block, including sinoatrial block) are included.
   - The exact phecode map version used by MVP is 未核实.
 - **Common limitation:** neither definition can distinguish first-degree from second- or third-degree (high-grade) AVB.
+
+## 6. v1.0.1 addendum
+- **Outcome naming:** the MVP secondary outcome (GCST90475960, phecode 426.91) is called **cardiac pacemaker in situ** everywhere; it records the presence of a pacemaker, not the implantation procedure.
+- **Exposure units (SE-based check):** median of SE·√(2pq·N) over common variants (MAF 5–95%, first 1.5 million rows or full file): PDFF BMI-adjusted ≈ 0.99 (earlier check), PDFF unadjusted 0.987, BMI 0.986, SBP 0.988, ApoB 1.126, triglycerides 1.127. The first four are consistent with SD units; the Pan-UKB values are about 1.13, so the text says 'approximately per 1-SD'. Type 2 diabetes is on the log-odds scale.
+- **BMI and SBP sources:** GCST90029007 (BMI) and GCST90029011 (SBP) are linked in the GWAS Catalog to PMID 29892013 (Loh PR et al., Mixed-model association for biobank-scale datasets, Nat Genet 2018;50:906-908, doi:10.1038/s41588-018-0144-6). They are distinct from Reference 5 (Pan-UK Biobank, PMID 40968291), which supplies ApoB, triglycerides and type 2 diabetes (GCST90691568, GCST90691583, GCST90691952). The letter cites the BMI/SBP accessions only, because of the 5-reference limit.
+- **Wording:** the unadjusted PDFF GWAS is described as 'a separate UK Biobank PDFF GWAS', since it probably overlaps in samples with the BMI-adjusted GWAS.
