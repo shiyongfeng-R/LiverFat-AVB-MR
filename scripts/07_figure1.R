@@ -63,7 +63,7 @@ mk <- function(p, ord, title, strip, showx) {
   g
 }
 pa <- mk("A", c(LA1, LA2), "A  Univariable MR of liver fat (PDFF) with two instrument sets", TRUE, FALSE) + guides(colour = "none", shape = "none")
-pb <- mk("B", unname(LB[c("PDFF", "PDFFu", "BMI", "SBP", "ApoB")]), "B  Core multivariable MR (Model D: PDFF + BMI + SBP + ApoB), direct effects", FALSE, TRUE)
+pb <- mk("B", unname(LB[c("PDFF", "PDFFu", "BMI", "SBP", "ApoB")]), "B  Core multivariable MR (Model D: PDFF + BMI + SBP + ApoB)", FALSE, TRUE)
 fig <- (pa / pb) + plot_layout(heights = c(1, 2.9)) +
   plot_annotation(caption = "A: IVW with multiplicative random effects. B: MVMR-IVW and Q-minimization (corrected algorithm; 1,000 SNP bootstrap resamples per cohort). cF: conditional F-statistic for PDFF (FinnGen R12).\nPooled: DerSimonian-Laird random-effects meta-analysis. Q-minimization CIs: bootstrap percentile CIs (single cohorts); DerSimonian-Laird Wald CIs using cohort bootstrap SEs (pooled).",
                   theme = theme(plot.caption = element_text(size = 7, hjust = 0, lineheight = 1.1), plot.margin = margin(5, 12, 5, 5)))
